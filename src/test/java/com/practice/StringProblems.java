@@ -218,4 +218,32 @@ public class StringProblems {
     }
 
 
+
+    public String longestPalindrome2(String s) { //optimal
+        int si=0;
+        int ei=0;
+        int maxLength=0;
+        for(int i=0;i<s.length();i++){
+            int length1=expand2(s,i,i+1);
+            int length2=expand2(s,i,i);
+            int length=Math.max(length1,length2);
+            if(maxLength<length){
+                maxLength=length;
+                si=i-(length-1)/2;
+                ei=i+(length/2);
+            }
+        }
+        return s.substring(si,ei+1);
+    }
+    public static int expand2(String s,int left,int right){
+
+        while(left>=0 && right<s.length() && s.charAt(left)==s.charAt(right)){
+            left--;
+            right++;
+        }
+        return right - left - 1;
+
+    }
+
+
 }
