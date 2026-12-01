@@ -2,6 +2,7 @@ package com.practice;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 public class StringProblems {
 
@@ -243,6 +244,129 @@ public class StringProblems {
         }
         return right - left - 1;
 
+    }
+
+
+   /* Given a string s, return the number of palindromic substrings in it.
+    A string is a palindrome when it reads the same backward as forward.
+    A substring is a contiguous sequence of characters within the string.
+            Example 1:
+    Input: s = "abc"
+    Output: 3
+    Explanation: Three palindromic strings: "a", "b", "c".*/
+
+    public int countSubstrings(String s) { //brute force
+        int count=0;
+        for(int size=s.length();size>=1;size--){
+            for(int i=0;i<=s.length()-size;i++){
+                String s1="";
+                for(int j=i;j<i+size;j++){
+                    s1=s1+s.charAt(j);
+                }
+                if(isPalindrome4(s1)){
+                    count++;
+                }
+            }
+        }
+        return count;
+
+    }
+    public boolean isPalindrome4(String s1){
+        int left=0;
+        int right=s1.length()-1;
+
+        while(left<=right){
+            if(s1.charAt(left)!=s1.charAt(right)){
+                return false;
+            }
+            left++;
+            right--;
+        }
+        return true;
+    }
+
+    public int countSubstrings2(String s) { //optimal
+        int count=0;
+        for(int i=0;i<s.length();i++){
+            count=count+expand3(s,i,i);
+            count=count+expand3(s,i,i+1);
+        }
+        return count;
+    }
+
+    public static int expand3(String s,int left,int right){
+        int count=0;
+        while(left>=0 && right<s.length() && s.charAt(left)==s.charAt(right)){
+            count++;
+            left--;
+            right++;
+        }
+        return count;
+    }
+
+
+//1781. Sum of Beauty of All Substrings
+        public int beautySum(String s) {
+            int count=0;
+            for(int i=0;i<s.length();i++){
+                String s1="";
+                for(int j=i;j<s.length();j++){
+                    s1=s1+s.charAt(j);
+                    count=count+ isBeauty(s1);
+                }
+            }
+            return count;
+        }
+        public static int isBeauty(String s1){
+            HashMap<Character,Integer> map=new HashMap<Character,Integer>();
+            for(int i=0;i<s1.length();i++){
+                char c=s1.charAt(i);
+                map.put(c,map.getOrDefault(c,0)+1);
+            }
+            int min=Integer.MAX_VALUE;
+            int max=0;
+            Set<Character> set=map.keySet();
+            for(char c:set){
+                int value=map.get(c);
+                if(value<min){
+                    min=value;
+                }
+                if(value>max){
+                    max=value;
+                }
+            }
+            return max-min;
+        }
+
+
+    public int beautySum2(String s) {
+        int count = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            int[] freq = new int[26];
+
+            for (int j = i; j < s.length(); j++) {
+
+                char c = s.charAt(j);
+                freq[c - 'a']++;
+
+                int min = Integer.MAX_VALUE;
+                int max = 0;
+
+                for (int k = 0; k < 26; k++) {
+
+                    if (freq[k] > 0) {
+                        min = Math.min(min, freq[k]);
+                        max = Math.max(max, freq[k]);
+                    }
+                }
+
+                count += max - min;
+            }
+        }
+
+        return count;
     }
 
 
