@@ -149,5 +149,45 @@ public class slidingwindow {
         return count;
     }
 
+    /*930. Binary Subarrays With Sum
+    Given a binary array nums and an integer goal, return the number of non-empty subarrays with a sum goal.
+    A subarray is a contiguous part of the array.
+            Example 1:
+
+    Input: nums = [1,0,1,0,1], goal = 2
+    Output: 4
+    Explanation: The 4 subarrays are bolded and underlined below:
+            [1,0,1,0,1]
+            [1,0,1,0,1]
+            [1,0,1,0,1]
+            [1,0,1,0,1]*/
+    //brute force -using nexted for loops
+    //better -using prefixSum + hashmap
+    public int numSubarraysWithSum(int[] nums, int goal) { //optimal
+        int ans1= atMost(nums, goal);
+        int ans2=  atMost(nums, goal-1);
+
+        return ans1-ans2;
+
+    }
+
+    public static int atMost(int[] nums, int goal) {
+        if (goal < 0) {
+            return 0;
+        }
+        int sum=0;
+        int count=0;
+        int left=0;
+        for(int right=0;right<nums.length;right++){
+            sum=sum+nums[right];
+            while(sum>goal){
+                sum=sum-nums[left];
+                left++;
+            }
+            count=count+(right-left+1);
+        }
+        return count;
+    }
+
 
 }
